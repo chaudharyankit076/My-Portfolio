@@ -1,89 +1,36 @@
-"use client";
-
-import { useInView } from "@/hooks/use-in-view";
 import { Mail, Github, Linkedin, Phone, MapPin } from "lucide-react";
 
+const contactItems = [
+  { icon: Mail, label: "Email", value: "chaudharyankit076@gmail.com", href: "mailto:chaudharyankit076@gmail.com" },
+  { icon: Phone, label: "Phone", value: "+977-9824849899", href: "tel:+9779824849899" },
+  { icon: MapPin, label: "Location", value: "Nepal", href: null },
+];
+
 export function ContactSection() {
-  const { ref, isInView } = useInView();
-
   return (
-    <section id="contact" className="py-24 px-6 lg:px-16">
-      <div
-        ref={ref}
-        className={`max-w-4xl mx-auto text-center transition-all duration-700 ${
-          isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-        }`}
-      >
-        <div className="flex items-center justify-center gap-3 mb-6">
-          <span className="text-primary font-mono text-sm">05.</span>
-          <h2 className="text-3xl md:text-4xl font-bold">Get In Touch</h2>
+    <section id="contact" className="border-t border-border px-5 py-20 sm:px-8">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-10 flex items-center gap-3">
+          <span className="text-sm font-semibold text-primary">05.</span>
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Contact</h2>
+          <div className="h-px max-w-xs flex-1 bg-border" />
         </div>
-
-        <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-12 leading-relaxed">
-          I&apos;m currently looking for new opportunities in network engineering
-          and telecommunications. Whether you have a project in mind or just want
-          to connect, feel free to reach out!
+        <p className="mb-8 max-w-2xl leading-7 text-muted-foreground">
+          If you would like to discuss telecommunications, network engineering, or a professional opportunity, feel free to get in touch.
         </p>
-
-        <div className="grid sm:grid-cols-3 gap-6 mb-12">
-          <div className="border border-border p-6 hover:border-primary transition-colors">
-            <Mail className="w-8 h-8 text-primary mx-auto mb-3" />
-            <h3 className="font-semibold mb-1">Email</h3>
-            <a
-              href="mailto:chaudharyankit076@gmail.com"
-              className="text-sm text-muted-foreground hover:text-primary transition-colors"
-            >
-              chaudharyankit076@gmail.com
-            </a>
-          </div>
-
-          <div className="border border-border p-6 hover:border-primary transition-colors">
-            <Phone className="w-8 h-8 text-primary mx-auto mb-3" />
-            <h3 className="font-semibold mb-1">Phone</h3>
-            <a
-              href="tel:+977-9824849899"
-              className="text-sm text-muted-foreground hover:text-primary transition-colors"
-            >
-              +977-9824849899
-            </a>
-          </div>
-
-          <div className="border border-border p-6 hover:border-primary transition-colors">
-            <MapPin className="w-8 h-8 text-primary mx-auto mb-3" />
-            <h3 className="font-semibold mb-1">Location</h3>
-            <p className="text-sm text-muted-foreground">Kathmandu, Nepal</p>
-          </div>
+        <div className="grid gap-4 sm:grid-cols-3">
+          {contactItems.map(({ icon: Icon, label, value, href }) => (
+            <div key={label} className="rounded-lg border border-border bg-card p-5">
+              <Icon size={21} className="mb-4 text-primary" />
+              <p className="mb-1 text-sm text-muted-foreground">{label}</p>
+              {href ? <a href={href} className="break-all text-sm font-semibold hover:text-primary">{value}</a> : <p className="text-sm font-semibold">{value}</p>}
+            </div>
+          ))}
         </div>
-
-        <div className="flex items-center justify-center gap-6">
-          <a
-            href="mailto:chaudharyankit076@gmail.com"
-            className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-4 font-medium hover:opacity-90 transition-opacity"
-          >
-            <Mail className="w-5 h-5" />
-            Say Hello
-          </a>
-        </div>
-
-        <div className="flex items-center justify-center gap-4 mt-8">
-          <a
-            href="https://github.com/chaudharyankit076/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-3 border border-border hover:border-primary hover:text-primary transition-colors"
-            aria-label="GitHub"
-          >
-            <Github className="w-5 h-5" />
-          </a>
-          <a
-            href="https://linkedin.com/in/chaudharyankit076/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-3 border border-border hover:border-primary hover:text-primary transition-colors"
-            aria-label="LinkedIn"
-          >
-            <Linkedin className="w-5 h-5" />
-          </a>
+        <div className="mt-7 flex items-center gap-5">
+          <a href="https://github.com/chaudharyankit076" target="_blank" rel="noreferrer" aria-label="GitHub" className="text-muted-foreground hover:text-primary"><Github size={21} /></a>
+          <a href="https://linkedin.com/in/chaudharyankit076/" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="text-muted-foreground hover:text-primary"><Linkedin size={21} /></a>
+          <a href="mailto:chaudharyankit076@gmail.com" aria-label="Email" className="text-muted-foreground hover:text-primary"><Mail size={21} /></a>
         </div>
       </div>
     </section>

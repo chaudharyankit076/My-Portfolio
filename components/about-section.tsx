@@ -1,93 +1,52 @@
-"use client";
-
-import { useInView } from "@/hooks/use-in-view";
-import { GraduationCap, MapPin, Calendar } from "lucide-react";
+import { GraduationCap, MapPin, BriefcaseBusiness } from "lucide-react";
 
 export function AboutSection() {
-  const { ref, isInView } = useInView();
-
   return (
-    <section id="about" className="py-24 px-6 lg:px-16">
-      <div
-        ref={ref}
-        className={`max-w-6xl mx-auto transition-all duration-700 ${
-          isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-        }`}
-      >
-        <div className="flex items-center gap-3 mb-12">
-          <span className="text-primary font-mono text-sm">01.</span>
-          <h2 className="text-3xl md:text-4xl font-bold">About Me</h2>
-          <div className="h-px flex-1 bg-border max-w-xs" />
-        </div>
-
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
-          <div className="space-y-6">
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              I am an{" "}
-              <span className="text-foreground font-medium">
-                Electronics, Communication & Information Engineer
-              </span>{" "}
-              with a strong foundation in networking technologies and software
-              development. My journey in engineering has equipped me with a unique
-              blend of hardware understanding and software proficiency.
+    <section id="about" className="border-t border-border px-5 py-20 sm:px-8">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading number="01" title="About me" />
+        <div className="grid gap-10 md:grid-cols-[1.2fr_0.8fr] md:gap-16">
+          <div className="space-y-5 text-base leading-8 text-muted-foreground">
+            <p>
+              I am an Electronics, Communication and Information Engineering graduate from Tribhuvan University, IOE Purwanchal Campus, Dharan.
             </p>
-
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Currently, I specialize in building robust network infrastructures,
-              working with{" "}
-              <span className="text-foreground font-medium">Cisco systems</span>,
-              and developing applications using Python, C/C++, and database
-              management with MySQL.
+            <p>
+              My interests and technical background include telecommunications, computer networking, wireless communication, embedded systems, and programming. I enjoy understanding how systems work and solving practical technical problems.
             </p>
-
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              I am passionate about bridging the gap between telecommunications
-              hardware and modern software solutions, creating efficient systems
-              that solve real-world problems.
+            <p>
+              I currently work in network operations, monitoring network elements, investigating alarms, coordinating with field teams, and supporting service availability.
             </p>
           </div>
-
-          <div className="space-y-6">
-            <div className="border border-border p-6 space-y-4">
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-secondary">
-                  <GraduationCap className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg">Education</h3>
-                  <p className="text-muted-foreground">
-                    Bachelor&apos;s in Electronics, Communication and Information
-                    Engineering
-                  </p>
-                  <p className="text-sm text-primary">
-                    Purwanchal Campus, Dharan
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-secondary">
-                  <MapPin className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg">Location</h3>
-                  <p className="text-muted-foreground">Nepal</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-secondary">
-                  <Calendar className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg">Age</h3>
-                  <p className="text-muted-foreground">24 years old</p>
-                </div>
-              </div>
-            </div>
+          <div className="space-y-5 rounded-lg border border-border bg-card p-6">
+            <InfoItem icon={<GraduationCap size={20} />} label="Education" value="B.E. Electronics, Communication & Information Engineering" detail="IOE Purwanchal Campus, Tribhuvan University" />
+            <InfoItem icon={<BriefcaseBusiness size={20} />} label="Current role" value="NOC Engineer" detail="Ncell" />
+            <InfoItem icon={<MapPin size={20} />} label="Based in" value="Nepal" />
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+function SectionHeading({ number, title }: { number: string; title: string }) {
+  return (
+    <div className="mb-10 flex items-center gap-3">
+      <span className="text-sm font-semibold text-primary">{number}.</span>
+      <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
+      <div className="h-px max-w-xs flex-1 bg-border" />
+    </div>
+  );
+}
+
+function InfoItem({ icon, label, value, detail }: { icon: React.ReactNode; label: string; value: string; detail?: string }) {
+  return (
+    <div className="flex gap-4">
+      <div className="mt-1 text-primary">{icon}</div>
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{label}</p>
+        <p className="mt-1 text-sm font-semibold">{value}</p>
+        {detail && <p className="mt-1 text-sm text-muted-foreground">{detail}</p>}
+      </div>
+    </div>
   );
 }
